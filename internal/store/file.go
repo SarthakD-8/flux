@@ -121,25 +121,13 @@ func (s *Store) PutFile(
 }
 
 // GetFile reconstructs a file from its manifest and stored chunks.
+
 func (s *Store) GetFile(
 	ctx context.Context,
 	manifestHash string,
 ) ([]byte, error) {
-	if !validHash(manifestHash) {
-		return nil, errors.New("invalid manifest hash")
-	}
-
-	manifestBytes, err := s.Get(ctx, manifestHash)
+	manifest, err := s.GetFileManifest(ctx, manifestHash)
 	if err != nil {
-		return nil, fmt.Errorf("retrieve file manifest: %w", err)
-	}
-
-	var manifest FileManifest
-	if err := json.Unmarshal(manifestBytes, &manifest); err != nil {
-		return nil, fmt.Errorf("decode file manifest: %w", err)
-	}
-
-	if err := validateFileManifest(manifest); err != nil {
 		return nil, err
 	}
 
@@ -183,7 +171,9 @@ func (s *Store) GetFile(
 	actualHash := fmt.Sprintf("%x", digest)
 
 	if actualHash != manifest.FileHash {
-		return nil, errors.New("reconstructed file integrity verification failed")
+		return nil, errors.New(
+			"reconstructed file integrity verification failed",
+		)
 	}
 
 	return result, nil
@@ -240,4 +230,30 @@ func validateFileManifest(manifest FileManifest) error {
 	}
 
 	return nil
+}
+
+// GetFileManifest retrieves and validates a stored file manifest.
+func (s *Store) GetFileManifest(
+	ctx context.Context,
+	manifestHash string,
+) (FileManifest, error) {
+	if !validHash(manifestHash) {
+		return FileManifest{}, errors.New("invalid manifest hash")
+	}
+
+	data, err := s.Get(ctx, manifestHash)
+	if err != nil {
+		return FileManifest{}, fmt.Errorf("retrieve file manifest: %w", err)
+	}
+
+	var manifest FileManifest
+	if err := json.Unmarshal(data, &manifest); err != nil {
+		return FileManifest{}, fmt.Errorf("decode file manifest: %w", err)
+	}
+
+	if err := validateFileManifest(manifest); err != nil {
+		return FileManifest{}, fmt.Errorf("validate file manifest: %w", err)
+	}
+
+	return manifest, nil
 }
