@@ -60,7 +60,7 @@ Commands:
   system info   Show system information
   ping          Check daemon connectivity
   help          Show available commands
-  store         Manage content-addressed objects
+  store         Manage objects and incremental files
 `)
 }
 

@@ -1,11 +1,10 @@
-
 package chunking
 
 import (
 	"bytes"
+	"fmt"
 	"math/rand"
 	"testing"
-	"fmt"
 
 	"github.com/zeebo/blake3"
 )

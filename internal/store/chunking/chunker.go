@@ -1,4 +1,3 @@
-
 package chunking
 
 import (
@@ -133,6 +132,6 @@ func (c *Chunker) makeChunk(
 		Offset: int64(offset),
 		Size:   len(data),
 		Hash:   fmt.Sprintf("%x", hash),
-		Data: 	append([]byte(nil), data...),
+		Data:   append([]byte(nil), data...),
 	}
 }
