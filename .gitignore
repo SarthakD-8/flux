@@ -1,0 +1,28 @@
+# Build outputs
+/bin/
+/dist/
+
+# Go
+*.test
+*.out
+coverage.out
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Flux runtime data
+.flux/
+*.db
+*.db-shm
+*.db-wal
+
+# IDE
+.idea/
+.vscode/
+zed-backup/
+
+# OS
+.DS_Store
+Thumbs.db
