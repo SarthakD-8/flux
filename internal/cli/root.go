@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	version = "0.1.0-dev"
+	version   = "0.1.0-dev"
 	daemonURL = "http://127.0.0.1:7331"
 )
 
@@ -24,6 +24,9 @@ func Execute(args []string) error {
 	case "version":
 		fmt.Printf("Flux version %s\n", version)
 		fmt.Printf("Go runtime: %s\n", runtime.Version())
+
+	case "store":
+		return storeCommand(args[1:])
 
 	case "help", "--help", "-h":
 		printHelp()
@@ -57,6 +60,7 @@ Commands:
   system info   Show system information
   ping          Check daemon connectivity
   help          Show available commands
+  store         Manage content-addressed objects
 `)
 }
 
@@ -78,7 +82,3 @@ func pingDaemon() error {
 	fmt.Println("Flux daemon is healthy.")
 	return nil
 }
-
-// Keep strings imported out of the initial implementation.
-var _ = strings.TrimSpace
-var _ = os.Stdout

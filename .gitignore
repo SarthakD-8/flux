@@ -26,3 +26,5 @@ zed-backup/
 # OS
 .DS_Store
 Thumbs.db
+build
+test-data
